@@ -31,12 +31,12 @@ int main(int argc, char* argv[]) {
 	// Set the number of iterations here so we know whether we're testing or not.
 	int N;
 
-	try {
-		META.localize(std::stoi(TIMESTAMP));
-		N = 1000000;
-	} catch (...) {
+	if (TIMESTAMP == "TEST") {
 		META.localize(TIMESTAMP);
 		N = 10;
+	} else {
+		META.localize(std::stoi(TIMESTAMP));
+		N = 1000000;
 	}
 	
 

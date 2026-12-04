@@ -89,7 +89,7 @@ struct METADATA {
 	std::string TIMESTAMP;
 	std::string LOCALIZED;
 	std::string TTC;
-	std::string BUILD = std::format("{} {}, C++{}, {}", COMPILER_FMT, COMPILER_VERSION, __cplusplus, getOsName());
+	std::string BUILD = std::format("{} {}, C++ {}, {}, ATEAMS++ {}", COMPILER_FMT, COMPILER_VERSION, __cplusplus, getOsName(), ATEAMS_VERSION);
 	std::string MODEL;
 	std::map<std::string,double> PARAMETERS;
 
@@ -111,20 +111,25 @@ struct METADATA {
 	}
 
 	inline void localize(int epochtime) {
-		try {
-			const std::chrono::system_clock::time_point stamp(std::chrono::seconds{epochtime});
-			LOCALIZED = std::format(
-				"{:%Y/%m/%d %H:%M}",
-				std::chrono::current_zone()->to_local(stamp)
-			);
-		} catch (...) {
-			std::cerr << "Couldn't interpret given timestamp; reverting to system clock time." << std::endl;
-			auto stamp = std::chrono::high_resolution_clock::now();
-			LOCALIZED = std::format(
-				"{:%Y/%m/%d %H:%M}",
-				std::chrono::current_zone()->to_local(stamp)
-			);
-		}
+		const std::chrono::system_clock::time_point stamp(std::chrono::seconds{epochtime});
+		LOCALIZED = std::format(
+			"{:%Y/%m/%d %H:%M}",
+			std::chrono::current_zone()->to_local(stamp)
+		);
+		// try {
+		// 	const std::chrono::system_clock::time_point stamp(std::chrono::seconds{epochtime});
+		// 	LOCALIZED = std::format(
+		// 		"{:%Y/%m/%d %H:%M}",
+		// 		std::chrono::current_zone()->to_local(stamp)
+		// 	);
+		// } catch (...) {
+		// 	std::cerr << "Couldn't interpret given timestamp; reverting to system clock time." << std::endl;
+		// 	auto stamp = std::chrono::high_resolution_clock::now();
+		// 	LOCALIZED = std::format(
+		// 		"{:%Y/%m/%d %H:%M}",
+		// 		std::chrono::current_zone()->to_local(stamp)
+		// 	);
+		// }
 	}
 
 	inline std::string parametrize() {
